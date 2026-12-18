@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI for Virtual Assistants — Beginner Manual</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+    header { background: #1a1a2e; color: #fff; padding: 3rem 2rem; text-align: center; }
+    header h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    header p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+    nav { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; justify-content: center; }
+    nav a { color: #1a1a2e; text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 500; }
+    nav a:hover { background: #e8e8f0; }
+    main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .lesson { background: #fff; border-radius: 8px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .lesson h2 { color: #1a1a2e; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e8e8f0; }
+    .lesson h3 { color: #2d2d44; margin: 1.5rem 0 0.75rem; }
+    .lesson h4 { color: #3d3d55; margin: 1rem 0 0.5rem; }
+    .lesson p { margin-bottom: 1rem; }
+    .lesson code { background: #f0f0f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: monospace; font-size: 0.9em; }
+    .lesson pre { background: #1a1a2e; color: #e8e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; }
+    .lesson pre code { background: none; padding: 0; color: inherit; }
+    .lesson table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .lesson th, .lesson td { border: 1px solid #e0e0e0; padding: 0.75rem; text-align: left; }
+    .lesson th { background: #f5f5f8; font-weight: 600; }
+    .lesson ul, .lesson ol { margin: 1rem 0 1rem 1.5rem; }
+    .lesson li { margin-bottom: 0.5rem; }
+    .lesson blockquote { border-left: 4px solid #6b5bff; padding-left: 1rem; color: #555; margin: 1rem 0; font-style: italic; }
+    .lesson .toc { background: #f8f8fc; padding: 1rem; border-radius: 6px; margin-bottom: 2rem; }
+    .lesson .toc ul { margin: 0; }
+    .lesson .toc a { color: #1a1a2e; text-decoration: none; }
+    .lesson .toc a:hover { text-decoration: underline; }
+    footer { background: #1a1a2e; color: #888; text-align: center; padding: 2rem; margin-top: 3rem; }
+    footer a { color: #aaa; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8rem; }
+      main { padding: 1rem; }
+      .lesson { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI for Virtual Assistants</h1>
+    <p>A beginner's manual for automating client onboarding, email triage, calendar optimization, task templates, and weekly reports — using local-first AI tools.</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-client-onboarding.html">01 Client Onboarding</a></li>
+      <li><a href="02-email-triage.html">02 Email Triage</a></li>
+      <li><a href="03-calendar-optimization.html">03 Calendar Optimization</a></li>
+      <li><a href="04-task-templates.html">04 Task Templates</a></li>
+      <li><a href="05-weekly-reports.html">05 Weekly Reports</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section class="lesson">
+      <h2>Welcome</h2>
+      <p>This manual teaches you five complete AI automation workflows for virtual assistant work. Each lesson is self-contained, works offline with local AI (Ollama), and includes printable prompt packs and checklists.</p>
+      <p><strong>No API keys. No subscriptions. No coding required.</strong></p>
+      
+      <div class="toc">
+        <h3>Lessons</h3>
+        <ul>
+          <li><a href="01-client-onboarding.html">01 — Client Onboarding</a> — Automate the entire new-client flow in 2 hours setup</li>
+          <li><a href="02-email-triage.html">02 — Email Triage</a> — Sort, prioritize, and draft replies in 5 minutes daily</li>
+          <li><a href="03-calendar-optimization.html">03 — Calendar Optimization</a> — Audit, restructure, and maintain ideal calendars</li>
+          <li><a href="04-task-templates.html">04 — Task Templates</a> — Never recreate the same task structure again</li>
+          <li><a href="05-weekly-reports.html">05 — Weekly Reports</a> — Generate polished reports in 15 minutes</li>
+        </ul>
+      </div>
+
+      <h3>Quick Start</h3>
+      <ol>
+        <li>Install <a href="https://ollama.ai">Ollama</a> and run <code>ollama pull phi</code></li>
+        <li>Start with <a href="01-client-onboarding.html">Lesson 1</a> — it builds your foundation</li>
+        <li>Use the <strong>Prompt Packs</strong> (linked in each lesson) for printable references</li>
+        <li>Follow the <strong>Checklists</strong> to build each workflow step by step</li>
+      </ol>
+
+      <h3>What You Need</h3>
+      <ul>
+        <li>A laptop (Mac, Windows, or Linux)</li>
+        <li>Ollama installed (free, open source)</li>
+        <li>Your project management tool (Asana, Trello, ClickUp, Notion, etc.)</li>
+        <li>Your email client (Gmail or Outlook)</li>
+        <li>Your calendar (Google Calendar or Outlook)</li>
+      </ul>
+
+      <h3>How This Works</h3>
+      <p>Each lesson follows the same pattern:</p>
+      <ol>
+        <li><strong>Understand the problem</strong> — What you're doing manually now</li>
+        <li><strong>Generate with local AI</strong> — Run Ollama prompts to create templates, checklists, and rules</li>
+        <li><strong>Implement once</strong> — Set up filters, templates, recurring blocks in your tools</li>
+        <li><strong>Maintain with checklists</strong> — 5–15 minutes weekly to keep it running</li>
+      </ol>
+      <p>The AI does the thinking. You do the strategy and the one-time setup. After that, the system runs itself.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Built by <strong>Asdale Dynamics, LLC</strong> — Beginner-friendly AI education, books, and practical tools.</p>
+    <p><a href="../LICENSE">MIT License</a> — Copyright (c) 2026 Asdale Dynamics, LLC</p>
+  </footer>
+</body>
+</html>

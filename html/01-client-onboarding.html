@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 — Client Onboarding | AI for Virtual Assistants</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+    header { background: #1a1a2e; color: #fff; padding: 2rem; text-align: center; }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { opacity: 0.9; }
+    nav { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 1rem 2rem; position: sticky; top: 0; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; justify-content: center; }
+    nav a { color: #1a1a2e; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.9rem; }
+    nav a:hover { background: #e8e8f0; }
+    main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .lesson { background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .lesson h2 { color: #1a1a2e; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e8e8f0; }
+    .lesson h3 { color: #2d2d44; margin: 1.5rem 0 0.75rem; }
+    .lesson h4 { color: #3d3d55; margin: 1rem 0 0.5rem; }
+    .lesson p { margin-bottom: 1rem; }
+    .lesson code { background: #f0f0f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: monospace; font-size: 0.9em; }
+    .lesson pre { background: #1a1a2e; color: #e8e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; }
+    .lesson pre code { background: none; padding: 0; color: inherit; }
+    .lesson table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .lesson th, .lesson td { border: 1px solid #e0e0e0; padding: 0.75rem; text-align: left; }
+    .lesson th { background: #f5f5f8; font-weight: 600; }
+    .lesson ul, .lesson ol { margin: 1rem 0 1rem 1.5rem; }
+    .lesson li { margin-bottom: 0.5rem; }
+    .lesson blockquote { border-left: 4px solid #6b5bff; padding-left: 1rem; color: #555; margin: 1rem 0; font-style: italic; }
+    .lesson .toc { background: #f8f8fc; padding: 1rem; border-radius: 6px; margin-bottom: 2rem; }
+    .lesson .toc ul { margin: 0; }
+    .lesson .toc a { color: #1a1a2e; text-decoration: none; }
+    .lesson .toc a:hover { text-decoration: underline; }
+    footer { background: #1a1a2e; color: #888; text-align: center; padding: 2rem; margin-top: 3rem; }
+    footer a { color: #aaa; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      main { padding: 1rem; }
+      .lesson { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>01 — Client Onboarding</h1>
+    <p>Automate the entire new-client flow — questionnaire, account setup, welcome packet, first task, and follow-up</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-client-onboarding.html">01 Client Onboarding</a></li>
+      <li><a href="02-email-triage.html">02 Email Triage</a></li>
+      <li><a href="03-calendar-optimization.html">03 Calendar Optimization</a></li>
+      <li><a href="04-task-templates.html">04 Task Templates</a></li>
+      <li><a href="05-weekly-reports.html">05 Weekly Reports</a></li>
+    </ul>
+  </nav>
+  <main>
+    <article class="lesson">
+      <h2>The Problem</h2>
+      <p>You're starting with a new client. Right now, onboarding looks like this:</p>
+      <ol>
+        <li>Exchange 8–12 emails to collect forms, access, and preferences</li>
+        <li>Manually create accounts in 3–5 tools (CRM, project management, file storage)</li>
+        <li>Send a welcome packet with PDFs, links, and instructions</li>
+        <li>Manually set up the first task in your project manager</li>
+        <li>Remember to follow up in 7 days</li>
+      </ol>
+      <p>Each new client takes 4–6 hours of manual work — and you do it every single time.</p>
+
+      <h2>The AI-Powered Solution</h2>
+
+      <h3>Step 1: Create an Onboarding Questionnaire (Local AI)</h3>
+      <p>You don't need a form builder. Use a local LLM to generate a professional questionnaire tailored to your client's industry.</p>
+      <pre><code># Install Ollama if you haven't already
+brew install ollama  # macOS
+# or: sudo apt install ollama  # Ubuntu/Debian
+
+# Pull a small, fast model
+ollama pull phi
+
+# Generate a questionnaire — edit the fields as needed
+ollama run phi "Generate a 10-question client onboarding questionnaire for a real estate virtual assistant. Include questions about: property types, listing frequency, preferred communication method, budget range, software already used, and goals for the next 6 months. Format as a clean Markdown form with a title and instructions at the top."</code></pre>
+      <p>You'll get a ready-to-send questionnaire in seconds. Edit it once, save it as <code>onboarding-questionnaire.md</code>, and you're set for every new real estate client.</p>
+
+      <h3>Step 2: Automate Account Creation</h3>
+      <p>Use the same local LLM to generate the exact account-setup steps for any tool.</p>
+      <pre><code>ollama run phi "List the exact steps to create a new user account in Trello, Notion, and Gmail for a virtual assistant. Include: URL, username format, password requirements, and 2-factor setup. Format as a numbered checklist."</code></pre>
+      <p>Save the output as <code>account-setup-checklist.md</code>. Now whenever you on-board a new client, you have the checklist ready.</p>
+
+      <h3>Step 3: Welcome Packet Template</h3>
+      <p>Instead of writing a new welcome email each time, use a template that pulls in the client's name and key info automatically.</p>
+      <p>Create <code>welcome-template.md</code>:</p>
+      <pre><code># Welcome to [Client Name]!
+
+Hi [Client Name],
+
+Welcome to [Your VA Business Name]! I'm excited to work with you.
+
+## What Happens Next
+
+Here's our onboarding flow:
+
+1. **[Fill out the questionnaire](onboarding-questionnaire.md)** — 10 minutes
+2. **Account setup** — See the checklist: [account-setup-checklist.md](account-setup-checklist.md)
+3. **First task** — I'll create your first project task within 24 hours
+4. **Follow-up** — I'll check in after 7 days to see how things are going
+
+## Quick Answers
+
+- **Communication**: I'll typically respond within 24 hours on [preferred channel]
+- **Availability**: My standard hours are [your hours], but I handle urgent matters case-by-case</code></pre>
+      <p>Send this as a Google Doc or PDF. The placeholders <code>[Client Name]</code> and <code>[Your VA Business Name]</code> stay — the client just fills their name, and you keep your business name.</p>
+
+      <h3>Step 4: First Task Automation</h3>
+      <p>After the client fills out the questionnaire, use the answers to auto-create the first task.</p>
+      <p>Create <code>first-task-template.md</code>:</p>
+      <pre><code># First Task for [Client Name]
+
+## Client Details
+- Name: [Client Name]
+- Industry: [Industry from questionnaire]
+- Primary Goal: [Goal from questionnaire]
+
+## Task
+Set up [Client Name] in [CRM/Tool] with the following details:
+- Contact info: [from questionnaire]
+- Preferred communication: [from questionnaire]
+- Initial focus: [from questionnaire]
+
+## Due Date
+Within 24 hours of client completing the questionnaire.</code></pre>
+      <p>Now you just fill in the bracketed placeholders after the questionnaire is done — no thinking required.</p>
+
+      <h3>Step 5: 7-Day Follow-Up</h3>
+      <p>Set a calendar reminder and use a pre-written check-in message.</p>
+      <p>Create <code>followup-template.md</code>:</p>
+      <pre><code># 7-Day Follow-Up for [Client Name]
+
+Hi [Client Name],
+
+Just checking in on how your first week is going!
+
+- Is there anything you've set up that's working well?
+- Any blockers or questions so far?
+- Do you need any adjustments to how we're collaborating?
+
+Let me know — I'm here to help.
+
+— [Your Name]</code></pre>
+
+      <h2>Summary: Your Onboarding System</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Artifact</th><th>Time Saved</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Questionnaire</td><td><code>onboarding-questionnaire.md</code></td><td>30 min per client</td></tr>
+          <tr><td>Account Setup</td><td><code>account-setup-checklist.md</code></td><td>45 min per client</td></tr>
+          <tr><td>Welcome Packet</td><td><code>welcome-template.md</code></td><td>20 min per client</td></tr>
+          <tr><td>First Task</td><td><code>first-task-template.md</code></td><td>15 min per client</td></tr>
+          <tr><td>7-Day Follow-Up</td><td><code>followup-template.md</code></td><td>10 min per client</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Total</strong>: ~2 hours of unique content that saves 4–6 hours per new client. Do it once, use it forever.</p>
+
+      <h2>Your Turn</h2>
+      <ol>
+        <li>Run the Ollama commands above to generate your questionnaire and checklists</li>
+        <li>Save each output to the suggested filenames</li>
+        <li>Edit the templates with your specific business details (hours, communication preferences, etc.)</li>
+        <li>Test it: Create a mock onboarding using your own dummy client info and verify the flow works</li>
+        <li>Send the welcome packet to a friend or peer and time how long it takes them to understand the onboarding process</li>
+      </ol>
+      <p>Done. You now have a repeatable, AI-powered onboarding system that works offline, costs nothing extra, and makes every new client feel like a VIP from day one.</p>
+
+      <div class="toc">
+        <h3>Related Resources</h3>
+        <ul>
+          <li><a href="../prompts/client-onboarding-pack.md">Prompt Pack (Printable)</a></li>
+          <li><a href="../checklists/client-onboarding-checklist.md">Workflow Checklist</a></li>
+          <li><a href="../docs/01-client-onboarding.md">Full Markdown Lesson</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>Built by <strong>Asdale Dynamics, LLC</strong> — Beginner-friendly AI education, books, and practical tools.</p>
+    <p><a href="../LICENSE">MIT License</a> — Copyright (c) 2026 Asdale Dynamics, LLC</p>
+  </footer>
+</body>
+</html>

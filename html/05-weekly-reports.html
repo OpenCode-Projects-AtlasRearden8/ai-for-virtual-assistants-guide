@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 — Weekly Reports | AI for Virtual Assistants</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+    header { background: #1a1a2e; color: #fff; padding: 2rem; text-align: center; }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { opacity: 0.9; }
+    nav { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 1rem 2rem; position: sticky; top: 0; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; justify-content: center; }
+    nav a { color: #1a1a2e; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.9rem; }
+    nav a:hover { background: #e8e8f0; }
+    main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .lesson { background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .lesson h2 { color: #1a1a2e; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e8e8f0; }
+    .lesson h3 { color: #2d2d44; margin: 1.5rem 0 0.75rem; }
+    .lesson h4 { color: #3d3d55; margin: 1rem 0 0.5rem; }
+    .lesson p { margin-bottom: 1rem; }
+    .lesson code { background: #f0f0f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: monospace; font-size: 0.9em; }
+    .lesson pre { background: #1a1a2e; color: #e8e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; }
+    .lesson pre code { background: none; padding: 0; color: inherit; }
+    .lesson table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .lesson th, .lesson td { border: 1px solid #e0e0e0; padding: 0.75rem; text-align: left; }
+    .lesson th { background: #f5f5f8; font-weight: 600; }
+    .lesson ul, .lesson ol { margin: 1rem 0 1rem 1.5rem; }
+    .lesson li { margin-bottom: 0.5rem; }
+    .lesson blockquote { border-left: 4px solid #6b5bff; padding-left: 1rem; color: #555; margin: 1rem 0; font-style: italic; }
+    .lesson .toc { background: #f8f8fc; padding: 1rem; border-radius: 6px; margin-bottom: 2rem; }
+    .lesson .toc ul { margin: 0; }
+    .lesson .toc a { color: #1a1a2e; text-decoration: none; }
+    .lesson .toc a:hover { text-decoration: underline; }
+    footer { background: #1a1a2e; color: #888; text-align: center; padding: 2rem; margin-top: 3rem; }
+    footer a { color: #aaa; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      main { padding: 1rem; }
+      .lesson { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>05 — Weekly Reports</h1>
+    <p>Generate polished weekly reports in 15 minutes — local AI pulls data, writes insights, formats output</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-client-onboarding.html">01 Client Onboarding</a></li>
+      <li><a href="02-email-triage.html">02 Email Triage</a></li>
+      <li><a href="03-calendar-optimization.html">03 Calendar Optimization</a></li>
+      <li><a href="04-task-templates.html">04 Task Templates</a></li>
+      <li><a href="05-weekly-reports.html">05 Weekly Reports</a></li>
+    </ul>
+  </nav>
+  <main>
+    <article class="lesson">
+      <h2>The Problem</h2>
+      <p>Every Friday you:</p>
+      <ul>
+        <li>Open 5–10 tools (GA4, GSC, Meta Ads, LinkedIn, email, project manager)</li>
+        <li>Copy-paste metrics into a doc</li>
+        <li>Write "what happened" and "what's next" from memory</li>
+        <li>Format it nicely</li>
+        <li>Send it</li>
+      </ul>
+      <p>That's 60–90 minutes per client. With 3–5 clients, you're spending 3–7 hours every Friday on reports — your least billable day.</p>
+
+      <h2>The AI-Powered Solution</h2>
+
+      <h3>Step 1: Define the Report Structure Once</h3>
+      <p>Every weekly report needs the same sections. Create <code>weekly-report-structure.md</code>:</p>
+      <pre><code># Weekly Report Structure — [Client Name]
+
+## Header
+- Week of: [MM/DD – MM/DD]
+- Prepared by: [Your Name]
+- Client: [Client Name]
+
+## 1. Executive Summary (3–4 sentences)
+- Big picture: what moved, what didn't
+- One key win
+- One key concern
+
+## 2. Key Metrics Dashboard
+| Metric | This Week | Last Week | Change | Target |
+|--------|-----------|-----------|--------|--------|
+| [Metric 1] | | | | |
+| [Metric 2] | | | | |
+
+## 3. Channel-by-Channel Breakdown
+### [Channel 1: e.g., Organic Search]
+- Metrics: [specific numbers]
+- What worked: [insight]
+- What didn't: [insight]
+
+### [Channel 2: e.g., Paid Social]
+...
+
+## 4. Tasks & Deliverables
+| Task | Status | Owner | Due | Notes |
+|------|--------|-------|-----|-------|
+| | | | | |
+
+## 5. Blockers & Decisions Needed
+- [Blocker 1]: Impact, proposed resolution
+- [Decision 1]: Options, recommendation
+
+## 6. Next Week's Focus (Top 3)
+1. [Priority 1]
+2. [Priority 2]
+3. [Priority 3]
+
+## Footer
+- Questions? Reply to this email
+- Next report: [Date]</code></pre>
+
+      <h3>Step 2: Build Data Collection Scripts (No Code)</h3>
+      <p>You don't need code. Use the project manager and browser extensions to export CSVs, then feed them to local AI.</p>
+      <p><strong>Data sources and how to export:</strong></p>
+      <table>
+        <thead>
+          <tr><th>Source</th><th>What to Export</th><th>How</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Google Analytics 4</td><td>Sessions, conversions, top pages</td><td>Reports → Export → CSV</td></tr>
+          <tr><td>Google Search Console</td><td>Clicks, impressions, CTR, position</td><td>Performance → Export</td></tr>
+          <tr><td>Meta Ads Manager</td><td>Spend, ROAS, CPM, CTR</td><td>Ads Reporting → Export</td></tr>
+          <tr><td>LinkedIn Campaign Manager</td><td>Clicks, impressions, leads</td><td>Reports → Export</td></tr>
+          <tr><td>Email Platform</td><td>Open rate, click rate, unsubscribes</td><td>Reports → Export</td></tr>
+          <tr><td>Project Manager</td><td>Tasks completed, in progress, blocked</td><td>Export → CSV</td></tr>
+        </tbody>
+      </table>
+      <p>Create a <code>data/</code> folder and save each week's exports there:</p>
+      <pre><code>data/
+  2025-01-13/
+    ga4.csv
+    gsc.csv
+    meta.csv
+    linkedin.csv
+    email.csv
+    tasks.csv</code></pre>
+
+      <h3>Step 3: AI-Generated Report from Data</h3>
+      <p>Use Ollama to write the report from your CSVs. First, create a prompt that reads the CSVs and outputs the full report.</p>
+      <p>Create <code>generate-report.md</code>:</p>
+      <pre><code># Generate Weekly Report — Prompt for Ollama
+
+## Instructions
+You are a virtual assistant writing a weekly performance report for [Client Name]. Use the data files provided to fill in the weekly report structure. Be specific with numbers. Highlight changes &gt;10%. Write in professional, concise language. No fluff.
+
+## Data Files
+[Paste CSV contents or reference files]
+
+## Report Structure
+[Paste weekly-report-structure.md content here]
+
+## Output
+Generate the complete report in Markdown. Include all sections. Use tables for metrics. Bold key numbers.</code></pre>
+      <p><strong>How to run it (manual, takes 2 min):</strong></p>
+      <ol>
+        <li>Open <code>generate-report.md</code> in your editor</li>
+        <li>Copy the CSV data from this week's exports (just the summary rows, not every row)</li>
+        <li>Paste into the "Data Files" section</li>
+        <li>Copy the entire file content</li>
+        <li>Run:</li>
+      </ol>
+      <pre><code># Using phi (fast) or llama3.2 (better quality)
+ollama run phi "$(cat generate-report.md)"</code></pre>
+      <p>The model outputs the complete report in Markdown. Save as <code>weekly-report-2025-01-13.md</code>.</p>
+
+      <h3>Step 4: Auto-Format and Send</h3>
+      <p>Convert to PDF or Google Doc:</p>
+      <pre><code># Install pandoc if needed
+brew install pandoc
+
+# Convert to PDF
+pandoc weekly-report-2025-01-13.md -o weekly-report-2025-01-13.pdf
+
+# Or convert to Google Doc via copy-paste (Markdown pastes cleanly)</code></pre>
+      <p>Email template:</p>
+      <pre><code>Subject: Weekly Report — [Client Name] — Week of [MM/DD]
+
+Hi [Client Name],
+
+Attached is this week's performance report.
+
+**Quick summary**: [One sentence from Executive Summary]
+
+Key metric: [One number that matters most]
+
+Let me know if you have questions — happy to walk through.
+
+Best,
+[Your Name]</code></pre>
+
+      <h3>Step 5: Friday 15-Minute Routine</h3>
+      <p><strong>Every Friday, 15 minutes:</strong></p>
+      <table>
+        <thead>
+          <tr><th>Minute</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0–3</td><td>Export CSVs from all 5–6 sources into <code>data/YYYY-MM-DD/</code></td></tr>
+          <tr><td>3–5</td><td>Paste summary rows into <code>generate-report.md</code></td></tr>
+          <tr><td>5–8</td><td>Run Ollama prompt, save output</td></tr>
+          <tr><td>8–10</td><td>Convert to PDF (pandoc) or paste into Google Doc</td></tr>
+          <tr><td>10–12</td><td>Fill email template, attach</td></tr>
+          <tr><td>12–15</td><td>Send, file report in <code>reports/YYYY-MM/</code></td></tr>
+        </tbody>
+      </table>
+      <p>Done. Your Friday is free.</p>
+
+      <h3>Step 6: Quarterly Deep-Dive (Bonus)</h3>
+      <p>Once per quarter, use a more detailed prompt:</p>
+      <pre><code>ollama run llama3.2 "Analyze the last 12 weekly reports for [Client Name]. Identify: 3 biggest trends, 2 metrics that consistently miss targets, 1 channel with declining ROI, and 3 strategic recommendations for next quarter. Output as a structured report with data references."</code></pre>
+      <p>Feed it the last 12 report files (or a summary CSV). The model gives you a quarterly strategic review you can upsell or include as a bonus.</p>
+
+      <h2>Summary: Your Weekly Report System</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Tool</th><th>Time Invested Once</th><th>Weekly Time Saved</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Report Structure</td><td>Template</td><td>10 min</td><td>—</td></tr>
+          <tr><td>Data Export Routine</td><td>Browser / PM tool</td><td>5 min per source</td><td>—</td></tr>
+          <tr><td>AI Generation Prompt</td><td>Ollama</td><td>15 min</td><td>—</td></tr>
+          <tr><td>Friday Routine</td><td>Checklist</td><td>—</td><td>60–90 min per client</td></tr>
+          <tr><td>Quarterly Deep-Dive</td><td>Ollama + 12 reports</td><td>20 min</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Total setup</strong>: ~40 minutes. <strong>Weekly routine</strong>: 15 minutes per client. <strong>Weekly savings</strong>: 60–90 minutes per client.</p>
+
+      <h2>Your Turn</h2>
+      <ol>
+        <li>Create the <code>weekly-report-structure.md</code> file</li>
+        <li>Set up the <code>data/</code> folder structure</li>
+        <li>Export CSVs from one client's tools this Friday</li>
+        <li>Build the <code>generate-report.md</code> prompt with real data</li>
+        <li>Run it through Ollama and review the output</li>
+        <li>Refine the prompt until the output needs &lt; 2 edits</li>
+        <li>Run the 15-minute Friday routine for 2 weeks</li>
+      </ol>
+      <p>You now have a reporting system that produces better insights than manual writing — in a fraction of the time — with zero confidential data leaving your laptop.</p>
+
+      <div class="toc">
+        <h3>Related Resources</h3>
+        <ul>
+          <li><a href="../prompts/weekly-reports-pack.md">Prompt Pack (Printable)</a></li>
+          <li><a href="../checklists/weekly-reports-checklist.md">Workflow Checklist</a></li>
+          <li><a href="../docs/05-weekly-reports.md">Full Markdown Lesson</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>Built by <strong>Asdale Dynamics, LLC</strong> — Beginner-friendly AI education, books, and practical tools.</p>
+    <p><a href="../LICENSE">MIT License</a> — Copyright (c) 2026 Asdale Dynamics, LLC</p>
+  </footer>
+</body>
+</html>

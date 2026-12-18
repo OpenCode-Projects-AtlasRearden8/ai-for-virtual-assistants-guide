@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 — Calendar Optimization | AI for Virtual Assistants</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+    header { background: #1a1a2e; color: #fff; padding: 2rem; text-align: center; }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { opacity: 0.9; }
+    nav { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 1rem 2rem; position: sticky; top: 0; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; justify-content: center; }
+    nav a { color: #1a1a2e; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.9rem; }
+    nav a:hover { background: #e8e8f0; }
+    main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .lesson { background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .lesson h2 { color: #1a1a2e; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e8e8f0; }
+    .lesson h3 { color: #2d2d44; margin: 1.5rem 0 0.75rem; }
+    .lesson h4 { color: #3d3d55; margin: 1rem 0 0.5rem; }
+    .lesson p { margin-bottom: 1rem; }
+    .lesson code { background: #f0f0f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: monospace; font-size: 0.9em; }
+    .lesson pre { background: #1a1a2e; color: #e8e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; }
+    .lesson pre code { background: none; padding: 0; color: inherit; }
+    .lesson table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .lesson th, .lesson td { border: 1px solid #e0e0e0; padding: 0.75rem; text-align: left; }
+    .lesson th { background: #f5f5f8; font-weight: 600; }
+    .lesson ul, .lesson ol { margin: 1rem 0 1rem 1.5rem; }
+    .lesson li { margin-bottom: 0.5rem; }
+    .lesson blockquote { border-left: 4px solid #6b5bff; padding-left: 1rem; color: #555; margin: 1rem 0; font-style: italic; }
+    .lesson .toc { background: #f8f8fc; padding: 1rem; border-radius: 6px; margin-bottom: 2rem; }
+    .lesson .toc ul { margin: 0; }
+    .lesson .toc a { color: #1a1a2e; text-decoration: none; }
+    .lesson .toc a:hover { text-decoration: underline; }
+    footer { background: #1a1a2e; color: #888; text-align: center; padding: 2rem; margin-top: 3rem; }
+    footer a { color: #aaa; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      main { padding: 1rem; }
+      .lesson { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>03 — Calendar Optimization</h1>
+    <p>Audit, restructure, and maintain ideal calendars — local AI finds the problems, you implement the fixes</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-client-onboarding.html">01 Client Onboarding</a></li>
+      <li><a href="02-email-triage.html">02 Email Triage</a></li>
+      <li><a href="03-calendar-optimization.html">03 Calendar Optimization</a></li>
+      <li><a href="04-task-templates.html">04 Task Templates</a></li>
+      <li><a href="05-weekly-reports.html">05 Weekly Reports</a></li>
+    </ul>
+  </nav>
+  <main>
+    <article class="lesson">
+      <h2>The Problem</h2>
+      <p>A typical client has:</p>
+      <ul>
+        <li>15–25 meetings per week</li>
+        <li>3–5 double-bookings per month</li>
+        <li>Zero buffer between meetings</li>
+        <li>No recurring "deep work" blocks</li>
+        <li>Meetings without agendas or outcomes</li>
+        <li>Time zones ignored for remote teams</li>
+      </ul>
+      <p>You're manually fixing conflicts, sending "please add agenda" emails, and reshuffling when things break. That's 3–5 hours weekly per client.</p>
+
+      <h2>The AI-Powered Solution</h2>
+
+      <h3>Step 1: Export and Audit the Calendar</h3>
+      <p>Export the client's calendar as <code>.ics</code> (Google Calendar: Settings → Import/Export → Export) or <code>.csv</code> (Outlook: File → Open & Export → Import/Export).</p>
+      <p>Save as <code>calendar-export.ics</code>.</p>
+
+      <h3>Step 2: Run Local Analysis</h3>
+      <p>Use Ollama to analyze the export for patterns and problems.</p>
+      <pre><code># Extract first 50 events as text (you may need to convert .ics to .txt first)
+# On macOS/Linux:
+ics2txt calendar-export.ics | head -2000 > calendar-sample.txt
+
+# Analyze for problems
+ollama run phi "Analyze this calendar data for problems. List: double-bookings, meetings without agenda/title, back-to-back meetings with &lt;15 min gap, recurring meetings with no clear purpose, time zone issues. Output as a numbered list with dates/times.
+
+Calendar data:
+[content of calendar-sample.txt]"</code></pre>
+      <p>The model returns a prioritized problem list. Example output:</p>
+      <pre><code>1. Double-booking: Tue 10am — "Team Sync" and "Client Call" overlap
+2. No agenda: Wed 2pm — "Meeting" (no description, no attendees listed)
+3. Back-to-back: Mon 9am–11am — three 30-min meetings, zero buffer
+4. Recurring without purpose: Fri 3pm — "Weekly" (no description, same for 6 months)
+5. Time zone: Thu 4pm EST — "Call with London team" scheduled at 4pm EST = 9pm London</code></pre>
+
+      <h3>Step 3: Generate Fixes for Each Problem</h3>
+      <p>For each problem type, ask the model for a fix template.</p>
+      <pre><code># Fix double-booking
+ollama run phi "Write a polite email template to resolve a double-booking. Include: acknowledgment, proposed new times, request for confirmation. Keep under 100 words."
+
+# Fix no-agenda meetings
+ollama run phi "Write a template to request agendas for recurring meetings. Include: why agendas matter, what to include, deadline to provide. Polite but firm. Under 80 words."
+
+# Fix back-to-back meetings
+ollama run phi "Write a calendar rule to enforce 15-minute buffers between all meetings. Explain how to set this in Google Calendar and Outlook. Step by step."
+
+# Fix recurring without purpose
+ollama run phi "Write a quarterly review template for recurring meetings. Questions: purpose, attendees needed, outcomes, should it continue? Format as a simple form."</code></pre>
+      <p>Save each output as a template file:</p>
+      <ul>
+        <li><code>double-booking-fix.md</code></li>
+        <li><code>agenda-request.md</code></li>
+        <li><code>buffer-rule-setup.md</code></li>
+        <li><code>quarterly-review.md</code></li>
+      </ul>
+
+      <h3>Step 4: Build the Optimized Calendar Structure</h3>
+      <p>Don't just fix problems — rebuild the calendar with intention.</p>
+      <p>Use this prompt to generate an ideal weekly structure:</p>
+      <pre><code>ollama run phi "Design an ideal weekly calendar structure for a [client role, e.g., 'marketing director'] who works [hours, e.g., '9am–5pm EST']. Include: deep work blocks (2hr), meeting days, buffer rules, admin time, strategic review, lunch, end-of-day wrap-up. Output as a Monday–Friday table with time blocks and purpose for each."</code></pre>
+      <p>Example output:</p>
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8:30–9:00</td><td>Admin/Email</td><td>Admin/Email</td><td>Admin/Email</td><td>Admin/Email</td><td>Admin/Email</td></tr>
+          <tr><td>9:00–11:00</td><td><strong>Deep Work</strong></td><td><strong>Deep Work</strong></td><td><strong>Deep Work</strong></td><td><strong>Deep Work</strong></td><td><strong>Deep Work</strong></td></tr>
+          <tr><td>11:00–11:15</td><td>Buffer</td><td>Buffer</td><td>Buffer</td><td>Buffer</td><td>Buffer</td></tr>
+          <tr><td>11:15–12:30</td><td>Meetings</td><td>Meetings</td><td>Meetings</td><td>Meetings</td><td>Weekly Review</td></tr>
+          <tr><td>12:30–1:15</td><td>Lunch</td><td>Lunch</td><td>Lunch</td><td>Lunch</td><td>Lunch</td></tr>
+          <tr><td>1:15–2:45</td><td>Meetings</td><td>Meetings</td><td><strong>Deep Work</strong></td><td>Meetings</td><td>Planning</td></tr>
+          <tr><td>2:45–3:00</td><td>Buffer</td><td>Buffer</td><td>Buffer</td><td>Buffer</td><td>Buffer</td></tr>
+          <tr><td>3:00–4:30</td><td>Meetings</td><td><strong>Deep Work</strong></td><td>Meetings</td><td><strong>Deep Work</strong></td><td>Buffer/Admin</td></tr>
+          <tr><td>4:30–5:00</td><td>Wrap-up</td><td>Wrap-up</td><td>Wrap-up</td><td>Wrap-up</td><td>Wrap-up</td></tr>
+        </tbody>
+      </table>
+      <p>Present this to the client as a proposal. Most say yes immediately.</p>
+
+      <h3>Step 5: Implement and Maintain</h3>
+      <p><strong>Implementation (one-time, 60–90 min):</strong></p>
+      <ol>
+        <li>Create recurring "Deep Work" blocks in the calendar (client does this, you guide)</li>
+        <li>Set default 15-min buffer in Google Calendar (Settings → Event settings → Add buffer) or Outlook (File → Options → Calendar → Default reminders)</li>
+        <li>Apply the quarterly review template to every recurring meeting</li>
+        <li>Send agenda-request template to meeting organizers</li>
+      </ol>
+      <p><strong>Maintenance (weekly, 15 min):</strong></p>
+      <p>Run this checklist every Monday:</p>
+      <pre><code># Weekly Calendar Maintenance Checklist
+
+- [ ] Review upcoming week for double-bookings
+- [ ] Verify all meetings have agendas (send template if missing)
+- [ ] Confirm buffers exist between all meetings
+- [ ] Check time zones for any cross-region meetings
+- [ ] Identify 1–2 meetings that could be async updates
+- [ ] Update recurring meeting purposes if changed
+- [ ] Send Friday's weekly review form to meeting owners</code></pre>
+
+      <h3>Step 6: Async-First Meeting Reduction</h3>
+      <p>Use AI to identify meetings that could be async updates.</p>
+      <pre><code>ollama run phi "Given this list of recurring meetings, identify which could be replaced with async updates (Slack/email/Loom) and explain why. For each, suggest the async format and frequency.
+
+Meetings:
+- Mon 9am: Team standup (15 min)
+- Tue 2pm: Project status (30 min)
+- Wed 10am: Marketing sync (45 min)
+- Thu 3pm: 1:1 with each direct report (30 min each)
+- Fri 11am: All-hands (60 min)"</code></pre>
+      <p>The model will flag status updates and syncs as async candidates. Present the analysis to the client — they often cut 30–50% of meeting time this way.</p>
+
+      <h2>Summary: Your Calendar Optimization System</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Tool</th><th>Time Invested Once</th><th>Weekly Time Saved</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Audit Script</td><td>Ollama + ics2txt</td><td>20 min</td><td>—</td></tr>
+          <tr><td>Fix Templates</td><td>Ollama</td><td>15 min</td><td>—</td></tr>
+          <tr><td>Ideal Structure</td><td>Ollama</td><td>10 min</td><td>—</td></tr>
+          <tr><td>Quarterly Review</td><td>Template</td><td>5 min per meeting</td><td>—</td></tr>
+          <tr><td>Weekly Maintenance</td><td>Checklist</td><td>—</td><td>15 min</td></tr>
+          <tr><td>Async Conversion</td><td>Ollama + client buy-in</td><td>30 min</td><td>2–4 hrs</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Total setup</strong>: ~80 minutes. <strong>Weekly maintenance</strong>: 15 minutes. <strong>Weekly savings</strong>: 2–4 hours per client.</p>
+
+      <h2>Your Turn</h2>
+      <ol>
+        <li>Export your own calendar (or a test calendar) as <code>.ics</code></li>
+        <li>Convert to text and run the audit prompt</li>
+        <li>Generate fix templates for each problem type found</li>
+        <li>Create an ideal weekly structure for your role</li>
+        <li>Implement buffers and recurring deep-work blocks</li>
+        <li>Run the weekly maintenance checklist for 2 weeks</li>
+      </ol>
+      <p>You now have a calendar system that runs itself — with AI doing the analysis, you doing the strategy, and the client getting 5+ hours back every week.</p>
+
+      <div class="toc">
+        <h3>Related Resources</h3>
+        <ul>
+          <li><a href="../prompts/calendar-optimization-pack.md">Prompt Pack (Printable)</a></li>
+          <li><a href="../checklists/calendar-optimization-checklist.md">Workflow Checklist</a></li>
+          <li><a href="../docs/03-calendar-optimization.md">Full Markdown Lesson</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>Built by <strong>Asdale Dynamics, LLC</strong> — Beginner-friendly AI education, books, and practical tools.</p>
+    <p><a href="../LICENSE">MIT License</a> — Copyright (c) 2026 Asdale Dynamics, LLC</p>
+  </footer>
+</body>
+</html>

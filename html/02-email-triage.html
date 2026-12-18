@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 — Email Triage | AI for Virtual Assistants</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+    header { background: #1a1a2e; color: #fff; padding: 2rem; text-align: center; }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { opacity: 0.9; }
+    nav { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 1rem 2rem; position: sticky; top: 0; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; justify-content: center; }
+    nav a { color: #1a1a2e; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.9rem; }
+    nav a:hover { background: #e8e8f0; }
+    main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .lesson { background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .lesson h2 { color: #1a1a2e; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e8e8f0; }
+    .lesson h3 { color: #2d2d44; margin: 1.5rem 0 0.75rem; }
+    .lesson h4 { color: #3d3d55; margin: 1rem 0 0.5rem; }
+    .lesson p { margin-bottom: 1rem; }
+    .lesson code { background: #f0f0f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: monospace; font-size: 0.9em; }
+    .lesson pre { background: #1a1a2e; color: #e8e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; }
+    .lesson pre code { background: none; padding: 0; color: inherit; }
+    .lesson table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .lesson th, .lesson td { border: 1px solid #e0e0e0; padding: 0.75rem; text-align: left; }
+    .lesson th { background: #f5f5f8; font-weight: 600; }
+    .lesson ul, .lesson ol { margin: 1rem 0 1rem 1.5rem; }
+    .lesson li { margin-bottom: 0.5rem; }
+    .lesson blockquote { border-left: 4px solid #6b5bff; padding-left: 1rem; color: #555; margin: 1rem 0; font-style: italic; }
+    .lesson .toc { background: #f8f8fc; padding: 1rem; border-radius: 6px; margin-bottom: 2rem; }
+    .lesson .toc ul { margin: 0; }
+    .lesson .toc a { color: #1a1a2e; text-decoration: none; }
+    .lesson .toc a:hover { text-decoration: underline; }
+    footer { background: #1a1a2e; color: #888; text-align: center; padding: 2rem; margin-top: 3rem; }
+    footer a { color: #aaa; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      main { padding: 1rem; }
+      .lesson { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>02 — Email Triage</h1>
+    <p>Sort, prioritize, and auto-draft replies — 5 minutes daily instead of 2+ hours</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-client-onboarding.html">01 Client Onboarding</a></li>
+      <li><a href="02-email-triage.html">02 Email Triage</a></li>
+      <li><a href="03-calendar-optimization.html">03 Calendar Optimization</a></li>
+      <li><a href="04-task-templates.html">04 Task Templates</a></li>
+      <li><a href="05-weekly-reports.html">05 Weekly Reports</a></li>
+    </ul>
+  </nav>
+  <main>
+    <article class="lesson">
+      <h2>The Problem</h2>
+      <p>A typical VA manages 2–5 client inboxes. Each day:</p>
+      <ul>
+        <li>50–150 emails arrive across accounts</li>
+        <li>60% are newsletters, notifications, or low-priority</li>
+        <li>20% need a quick reply or delegation</li>
+        <li>15% need a thoughtful response</li>
+        <li>5% are urgent</li>
+      </ul>
+      <p>You're reading every single one, deciding manually, and typing replies. That's 2–3 hours daily — time you could bill or use for higher-value work.</p>
+
+      <h2>The AI-Powered Solution</h2>
+
+      <h3>Step 1: Set Up Local Email Processing</h3>
+      <p>You don't need to connect your real email to an AI. Instead, export a sample of 50–100 emails as <code>.eml</code> or <code>.txt</code> files, run them through a local model, and use the results to build rules you apply in Gmail/Outlook.</p>
+      <pre><code># Create a sample directory
+mkdir -p email-samples/{urgent,needs-reply,delegate,archive}
+
+# Put 10–15 sample emails in each folder (as .txt files)
+# Example: email-samples/urgent/email-1.txt</code></pre>
+
+      <h3>Step 2: Train Your Local Classifier</h3>
+      <p>Use Ollama to classify emails by category. Run this once per category:</p>
+      <pre><code># Classify as urgent
+ollama run phi "Classify this email as URGENT, NEEDS_REPLY, DELEGATE, or ARCHIVE. Reply with only the category name.
+
+Subject: Server down — client site offline
+Body: The production server for Acme Corp is returning 500 errors. Need immediate investigation.
+
+Category:"
+
+# Classify as needs-reply
+ollama run phi "Classify this email as URGENT, NEEDS_REPLY, DELEGATE, or ARCHIVE. Reply with only the category name.
+
+Subject: Meeting request for Thursday
+Body: Hi, can we move Thursday's 2pm to 3pm? Let me know what works.
+
+Category:"
+
+# Classify as delegate
+ollama run phi "Classify this email as URGENT, NEEDS_REPLY, DELEGATE, or ARCHIVE. Reply with only the category name.
+
+Subject: Invoice #12345 for approval
+Body: Please review and approve the attached invoice for Q1 marketing spend.
+
+Category:"
+
+# Classify as archive
+ollama run phi "Classify this email as URGENT, NEEDS_REPLY, DELEGATE, or ARCHIVE. Reply with only the category name.
+
+Subject: Weekly newsletter — AI Weekly
+Body: This week in AI: new models, tools, and tutorials...
+
+Category:"</code></pre>
+      <p>The model will learn your patterns. After 20–30 examples per category, it classifies new emails accurately.</p>
+
+      <h3>Step 3: Build Gmail/Outlook Filters from AI Output</h3>
+      <p>Take the classifications and create filters:</p>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Gmail Filter</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>URGENT</td><td><code>subject:(urgent OR asap OR emergency)</code></td><td>Label "Urgent", star, notify</td></tr>
+          <tr><td>NEEDS_REPLY</td><td><code>from:clients has:attachment</code></td><td>Label "Reply Needed", keep in inbox</td></tr>
+          <tr><td>DELEGATE</td><td><code>subject:(invoice OR approval OR expense)</code></td><td>Label "Delegate", forward to bookkeeper</td></tr>
+          <tr><td>ARCHIVE</td><td><code>unsubscribe OR newsletter</code></td><td>Label "Archive", skip inbox</td></tr>
+        </tbody>
+      </table>
+      <p>You only build these filters once. The AI did the hard thinking; you just implement the rules.</p>
+
+      <h3>Step 4: Auto-Draft Replies for Common Patterns</h3>
+      <p>For emails that need a reply, use templates. The AI writes the first draft; you edit and send.</p>
+      <p>Create <code>reply-templates.md</code>:</p>
+      <pre><code># Email Reply Templates
+
+## Schedule Meeting
+Subject: Re: [Original Subject]
+
+Hi [Name],
+
+Thanks for reaching out. I'm available [day] at [time] or [day] at [time]. Let me know what works and I'll send a calendar invite.
+
+Best,
+[Your Name]
+
+---
+
+## Acknowledge & Delegate
+Subject: Re: [Original Subject]
+
+Hi [Name],
+
+Thanks for sending this over. I've forwarded it to [delegate name] who handles [topic]. They'll get back to you by [timeframe].
+
+Best,
+[Your Name]
+
+---
+
+## Standard "Received"
+Subject: Re: [Original Subject]
+
+Got it — thanks [Name]. I'll review and get back to you by [timeframe].
+
+Best,
+[Your Name]
+
+---
+
+## Decline Politely
+Subject: Re: [Original Subject]
+
+Hi [Name],
+
+Thank you for thinking of me. I'm at capacity right now and can't take this on. I'd recommend [alternative person/resource].
+
+Best,
+[Your Name]</code></pre>
+      <p>Save these as text snippets in Gmail (Templates) or Outlook (Quick Parts). Now you hit "Insert Template," fill 2–3 placeholders, and send.</p>
+
+      <h3>Step 5: Daily Triage Routine (5 Minutes)</h3>
+      <p>Morning routine:</p>
+      <ol>
+        <li>Open "Urgent" label — handle immediately (2 min)</li>
+        <li>Open "Reply Needed" — insert template, customize, send (2 min)</li>
+        <li>Open "Delegate" — verify forwarded, mark done (30 sec)</li>
+        <li>Archive "Archive" label in bulk (30 sec)</li>
+      </ol>
+      <p>Total: ~5 minutes. The rest of your inbox time is gone.</p>
+
+      <h3>Advanced: Process New Email Types with AI</h3>
+      <p>When a new email pattern emerges, don't guess the category. Feed 5 examples to the local model:</p>
+      <pre><code># Save 5 new examples to a file
+cat > new-pattern.txt << 'EOF'
+Example 1: ...
+Example 2: ...
+...
+Example 5: ...
+EOF
+
+# Ask the model to create a filter rule
+ollama run phi "Here are 5 examples of a new email pattern. Write a Gmail filter rule (search syntax) that would catch these. Include the label and action to apply.
+
+Examples:
+[content of new-pattern.txt]
+
+Filter rule:"</code></pre>
+      <p>Copy the output, create the filter in Gmail, and you're covered.</p>
+
+      <h2>Summary: Your Email Triage System</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Tool</th><th>Time Invested Once</th><th>Daily Time Saved</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Classifier</td><td>Ollama (local)</td><td>30 min</td><td>—</td></tr>
+          <tr><td>Filters</td><td>Gmail/Outlook</td><td>20 min</td><td>—</td></tr>
+          <tr><td>Reply Templates</td><td>Gmail Templates / Outlook Quick Parts</td><td>15 min</td><td>—</td></tr>
+          <tr><td>Daily Routine</td><td>You</td><td>—</td><td>120+ min</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Total setup</strong>: ~65 minutes. <strong>Daily savings</strong>: 2+ hours. <strong>Works offline</strong>: Yes — the classifier runs on your laptop.</p>
+
+      <h2>Your Turn</h2>
+      <ol>
+        <li>Export 50 recent emails from your busiest inbox as <code>.txt</code> files</li>
+        <li>Sort them manually into 4 folders: urgent, needs-reply, delegate, archive</li>
+        <li>Run the Ollama classification commands for 20 emails per folder</li>
+        <li>Build the Gmail/Outlook filters based on the model's patterns</li>
+        <li>Create the 4 reply templates in your email client</li>
+        <li>Run the 5-minute daily routine for one week and track time saved</li>
+      </ol>
+      <p>You now have an email triage system that thinks like you do — but never gets tired, never misses a category, and works even when the internet is down.</p>
+
+      <div class="toc">
+        <h3>Related Resources</h3>
+        <ul>
+          <li><a href="../prompts/email-triage-pack.md">Prompt Pack (Printable)</a></li>
+          <li><a href="../checklists/email-triage-checklist.md">Workflow Checklist</a></li>
+          <li><a href="../docs/02-email-triage.md">Full Markdown Lesson</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>Built by <strong>Asdale Dynamics, LLC</strong> — Beginner-friendly AI education, books, and practical tools.</p>
+    <p><a href="../LICENSE">MIT License</a> — Copyright (c) 2026 Asdale Dynamics, LLC</p>
+  </footer>
+</body>
+</html>

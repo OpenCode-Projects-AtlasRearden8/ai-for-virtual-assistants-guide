@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 — Task Templates | AI for Virtual Assistants</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+    header { background: #1a1a2e; color: #fff; padding: 2rem; text-align: center; }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { opacity: 0.9; }
+    nav { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 1rem 2rem; position: sticky; top: 0; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; justify-content: center; }
+    nav a { color: #1a1a2e; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.9rem; }
+    nav a:hover { background: #e8e8f0; }
+    main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .lesson { background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .lesson h2 { color: #1a1a2e; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e8e8f0; }
+    .lesson h3 { color: #2d2d44; margin: 1.5rem 0 0.75rem; }
+    .lesson h4 { color: #3d3d55; margin: 1rem 0 0.5rem; }
+    .lesson p { margin-bottom: 1rem; }
+    .lesson code { background: #f0f0f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: monospace; font-size: 0.9em; }
+    .lesson pre { background: #1a1a2e; color: #e8e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; }
+    .lesson pre code { background: none; padding: 0; color: inherit; }
+    .lesson table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .lesson th, .lesson td { border: 1px solid #e0e0e0; padding: 0.75rem; text-align: left; }
+    .lesson th { background: #f5f5f8; font-weight: 600; }
+    .lesson ul, .lesson ol { margin: 1rem 0 1rem 1.5rem; }
+    .lesson li { margin-bottom: 0.5rem; }
+    .lesson blockquote { border-left: 4px solid #6b5bff; padding-left: 1rem; color: #555; margin: 1rem 0; font-style: italic; }
+    .lesson .toc { background: #f8f8fc; padding: 1rem; border-radius: 6px; margin-bottom: 2rem; }
+    .lesson .toc ul { margin: 0; }
+    .lesson .toc a { color: #1a1a2e; text-decoration: none; }
+    .lesson .toc a:hover { text-decoration: underline; }
+    footer { background: #1a1a2e; color: #888; text-align: center; padding: 2rem; margin-top: 3rem; }
+    footer a { color: #aaa; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      main { padding: 1rem; }
+      .lesson { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>04 — Task Templates</h1>
+    <p>Never recreate the same task structure again — AI-generated templates you use once and reuse forever</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-client-onboarding.html">01 Client Onboarding</a></li>
+      <li><a href="02-email-triage.html">02 Email Triage</a></li>
+      <li><a href="03-calendar-optimization.html">03 Calendar Optimization</a></li>
+      <li><a href="04-task-templates.html">04 Task Templates</a></li>
+      <li><a href="05-weekly-reports.html">05 Weekly Reports</a></li>
+    </ul>
+  </nav>
+  <main>
+    <article class="lesson">
+      <h2>The Problem</h2>
+      <p>A VA typically manages 20–40 active tasks across 3–5 clients. Each task goes through the same lifecycle:</p>
+      <ul>
+        <li>Create task with title</li>
+        <li>Add description with the same structure</li>
+        <li>Set status: To Do → In Progress → Blocked → Done</li>
+        <li>Assign to self or client</li>
+        <li>Add checklist items that repeat</li>
+        <li>Set due dates following the same pattern</li>
+        <li>Move between status columns on the 1st and 15th</li>
+      </ul>
+      <p>Right now, you copy-paste from a previous task or recreating from scratch in your project manager (Asana, Trello, ClickUp, Notion). That's 2–3 hours weekly just on task admin.</p>
+
+      <h2>The AI-Powered Solution</h2>
+
+      <h3>Step 1: Define Your Task Taxonomy</h3>
+      <p>Before generating templates, define the categories of tasks you create most often. Write them down:</p>
+      <p><strong>My Task Categories:</strong></p>
+      <ul>
+        <li>Client onboarding tasks</li>
+        <li>Content / newsletter production</li>
+        <li>Social media scheduling</li>
+        <li>Client reporting</li>
+        <li>Administrative (travel, expenses, invoicing)</li>
+        <li>Product launches</li>
+        <li>Quarterly reviews</li>
+        <li>Feedback / revision cycles</li>
+      </ul>
+
+      <h3>Step 2: Generate a Master Task Template Library</h3>
+      <p>Use Ollama to create full task templates for each category, including description structure, checklist, status flow, and due date pattern.</p>
+      <pre><code># Content production task template
+ollama run phi "Create a complete task template for a content production task in a project management tool. Include: title, description with all needed subsections (objective, format, target audience, deadline, keywords, brand voice, deliverables), checklist (draft, edit, approve, publish, promote), status flow (To Do → In Progress → Review → QA → Done), due date pattern, and tags. Format as Markdown with clear section headers."
+
+# Client reporting task template
+ollama run phi "Create a complete task template for a monthly client reporting task. Include: title, description with sections (executive summary, metrics, wins, challenges, next steps), checklist (data pull, analysis, formatting, send), status flow, due date (5th of month), and tags. Format as Markdown."</code></pre>
+      <p>Save each output. Rename them:</p>
+      <ul>
+        <li><code>content-production-task.md</code></li>
+        <li><code>client-reporting-task.md</code></li>
+      </ul>
+      <p>Add more for each category you defined.</p>
+
+      <h3>Step 3: Build Task Creation Checklist</h3>
+      <p>For every task you create, use this AI-generated checklist so nothing gets missed.</p>
+      <p>Create <code>task-creation-checklist.md</code>:</p>
+      <pre><code># Task Creation Checklist — Do This Every Time
+
+## 1. Title
+- [ ] Title is action-oriented (verb + object)
+- [ ] Title includes client name or project name
+- [ ] Title is &lt; 6 words
+
+## 2. Description Structure
+- [ ] Objective / purpose included
+- [ ] Format specified (doc, video, design, etc.)
+- [ ] Target audience identified
+- [ ] Deliverables clearly stated
+- [ ] Brand voice guidelines (if creative)
+
+## 3. Checklist (Minimum)
+- [ ] Draft completed
+- [ ] First review
+- [ ] Revisions (number specified)
+- [ ] Final approval
+- [ ] Published / sent
+
+## 4. Assignment
+- [ ] Owner assigned (self or client)
+- [ ] Client approval needed (if applicable)
+
+## 5. Due Date
+- [ ] Date set according to project timeline
+- [ ] Reminder set (1 day before)
+
+## 6. Tags & Categorization
+- [ ] Category tag added
+- [ ] Priority tag added (if applicable)
+- [ ] Project or client tag added</code></pre>
+
+      <h3>Step 4: Status Flow Automation</h3>
+      <p>Use templates to move tasks between statuses without thinking.</p>
+      <p>Create <code>status-flow.md</code>:</p>
+      <pre><code># Task Status Flow — Use Every Time
+
+## To Do → In Progress
+**Trigger:** I'm starting work on this task
+**Action:** Move to "In Progress" column
+**Comment:** "Starting work on [task title] today."
+
+## In Progress → Review
+**Trigger:** Draft or initial version complete
+**Action:** Move to "Review" column
+**Comment:** "Ready for review — draft attached."
+
+## Review → QA
+**Trigger:** Feedback received from client or peer
+**Action:** Move to "QA" column
+**Comment:** "Applying feedback."
+
+## QA → Done
+**Trigger:** All feedback addressed, final version complete
+**Action:** Move to "Done" column
+**Comment:** "Complete — archiving."
+
+## Done → Archive (Monthly)
+**Trigger:** Month-end or project close
+**Action:** Move to "Archive" project/list
+**Comment:** "Month [MM] archive."</code></pre>
+
+      <h3>Step 5: Due Date Patterns</h3>
+      <p>Define a template for due dates based on task type. Use this prompt:</p>
+      <pre><code>ollama run phi "Create due date patterns for common VA task types. For each type, specify: default lead time, how to adjust for urgency, and example dates. Types: client onboarding task (1 week lead), content piece (3 day lead), client report (5 day lead), admin task (2 day lead). Output as a table."</code></pre>
+      <p>Save as <code>due-date-patterns.md</code>.</p>
+
+      <h2>Summary: Your Task Template System</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Tool</th><th>Time Invested Once</th><th>Weekly Time Saved</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Template Library</td><td>Ollama</td><td>30 min per category</td><td>—</td></tr>
+          <tr><td>Task Creation Checklist</td><td>Template</td><td>5 min per task</td><td>—</td></tr>
+          <tr><td>Status Flow</td><td>Template + PM tool</td><td>5 min per transition</td><td>—</td></tr>
+          <tr><td>Due Date Patterns</td><td>Template</td><td>5 min per type</td><td>—</td></tr>
+          <tr><td>Weekly Admin</td><td>Checklist</td><td>—</td><td>120+ min</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Total setup</strong>: ~35 minutes per template category. <strong>Weekly admin savings</strong>: 2+ hours per client with 20+ tasks.</p>
+
+      <h2>Your Turn</h2>
+      <ol>
+        <li>List your 5–8 most common task categories</li>
+        <li>For each, run the Ollama template generation prompt</li>
+        <li>Save each output with a descriptive filename</li>
+        <li>Create the task creation checklist (<code>task-creation-checklist.md</code>)</li>
+        <li>Set up the status flow in your project management tool</li>
+        <li>Test it: Create a real task using only your templates and checklist — time it and note what's easier vs. your old method</li>
+      </ol>
+      <p>You now have a complete task management system that works the same way every time — no more reinventing the wheel, no more missed steps, no more 2+ hours weekly lost.</p>
+
+      <div class="toc">
+        <h3>Related Resources</h3>
+        <ul>
+          <li><a href="../prompts/task-templates-pack.md">Prompt Pack (Printable)</a></li>
+          <li><a href="../checklists/task-templates-checklist.md">Workflow Checklist</a></li>
+          <li><a href="../docs/04-task-templates.md">Full Markdown Lesson</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>Built by <strong>Asdale Dynamics, LLC</strong> — Beginner-friendly AI education, books, and practical tools.</p>
+    <p><a href="../LICENSE">MIT License</a> — Copyright (c) 2026 Asdale Dynamics, LLC</p>
+  </footer>
+</body>
+</html>
