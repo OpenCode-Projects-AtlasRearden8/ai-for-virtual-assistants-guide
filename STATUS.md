@@ -32,7 +32,7 @@ A complete **AI for Virtual Assistants** beginner manual with:
 ### Tests & Legal
 - `tests/test_manual.py` — 10 automated verification tests (all passing)
 - `LICENSE` — MIT License with exact copyright: `Copyright (c) 2026 Asdale Dynamics, LLC`
-- `README.md` — Usage section with copy-paste commands, Asdale Dynamics, LLC credit
+- `README.md` — Usage section with copy-paste commands, Asdale Dynamics, LLC credit, warm "like a friend would" tone
 - `idea.md` — VERDICT: BUILD with concrete problem, audience, alternatives, and win criteria
 
 ---
@@ -101,11 +101,12 @@ PASS: test_html_has_links
 ## Files Committed
 
 ```
-25 files changed, 3449 insertions(+)
+26 files changed, 3577 insertions(+)
 ```
 
 Git log:
 ```
+6ef16af Add STATUS.md with build summary and verification results
 333d49e Initial commit: AI for Virtual Assistants beginner manual
 ```
 
